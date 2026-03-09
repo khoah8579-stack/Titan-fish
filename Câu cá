@@ -1,0 +1,217 @@
+-- Script Name: khoa🔥
+-- Made with Rayfield Interface Suite
+-- Đã thêm avatar icon: rbxthumb://type=Asset&id=99444262662335&w=150&h=150
+
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "khoa🔥",
+   LoadingTitle = "khoa🔥",
+   LoadingSubtitle = "v1.0",
+   ConfigurationSaving = {
+      Enabled = false,
+      FolderName = nil,
+      FileName = "Tri Config"
+   },
+   Discord = {
+      Enabled = false,
+      Invite = "",
+      RememberJoins = true
+   },
+   KeySystem = false,
+   KeySettings = {
+      Title = "khoa🔥",
+      Subtitle = "Key System",
+      Note = "No method of obtaining the key is provided",
+      FileName = "TriKey",
+      SaveKey = true,
+      GrabKeyFromSite = false,
+      Key = {"Hello"}
+   },
+   -- Thêm avatar/icon cho cửa sổ chính (nếu Rayfield hỗ trợ Image prop ở đây)
+   -- Nếu không work ở LoadingTitle, dùng ở Notify thay thế
+})
+
+-- Tab 1: Fake item ✨
+local Tab1 = Window:CreateTab("Fake item ✨", 7734069170)  -- giữ nguyên hoặc thay bằng ID mới nếu muốn
+
+Tab1:CreateSection("Character & Item Mods")
+
+Tab1:CreateToggle({
+   Name = "Korblox",
+   CurrentValue = true,
+   Flag = "KorbloxToggle",
+   Callback = function(Value)
+      getgenv().Setting = getgenv().Setting or {}
+      getgenv().Setting.Body = getgenv().Setting.Body or {}
+      getgenv().Setting.Body.Korblox = Value
+   end,
+})
+
+Tab1:CreateToggle({
+   Name = "Headless",
+   CurrentValue = true,
+   Flag = "HeadlessToggle",
+   Callback = function(Value)
+      getgenv().Setting = getgenv().Setting or {}
+      getgenv().Setting.Body = getgenv().Setting.Body or {}
+      getgenv().Setting.Body.Headless = Value
+   end,
+})
+
+Tab1:CreateButton({
+   Name = "Apply Korblox + Headless",
+   Callback = function()
+      getgenv().Setting = getgenv().Setting or {}
+      getgenv().Setting.Body = getgenv().Setting.Body or {}
+      getgenv().Setting.Body.Korblox  = getgenv().Setting.Body.Korblox  == nil and true or getgenv().Setting.Body.Korblox
+      getgenv().Setting.Body.Headless = getgenv().Setting.Body.Headless == nil and true or getgenv().Setting.Body.Headless
+      
+      loadstring(game:HttpGet("https://raw.githubusercontent.com/khen791/script-khen/refs/heads/main/KorbloxAndHeadless.txt", true))()
+      Rayfield:Notify({
+         Title = "Executed",
+         Content = "Korblox & Headless (fake rich look) đã áp dụng!",
+         Duration = 4,
+         Image = "rbxthumb://type=Asset&id=99444262662335&w=150&h=150",  -- avatar mới
+      })
+   end,
+})
+
+-- Button Fake Verified Badge (cập nhật 2026: nhắc set Tiếng Việt để work)
+Tab1:CreateButton({
+   Name = "Fake Verified Badge cho tên hiện tại (Set Tiếng Việt để work)",
+   Callback = function()
+      local Players = game:GetService("Players")
+      local localPlayer = Players.LocalPlayer
+      local displayName = localPlayer.DisplayName
+      
+      local verifiedIcon = utf8.char(0xE000)
+      
+      local TextChatService = game:GetService("TextChatService")
+      
+      TextChatService.OnIncomingMessage = function(message)
+         local properties = Instance.new("TextChatMessageProperties")
+         properties.PrefixText = message.PrefixText
+         
+         if message.TextSource and message.TextSource == localPlayer then
+            properties.PrefixText = verifiedIcon .. " " .. displayName .. ":"
+         end
+         
+         return properties
+      end
+      
+      Rayfield:Notify({
+         Title = "Fake Verified Activated!",
+         Content = "Đã hook chat với tích xanh giả cho **" .. displayName .. "**!\n\n**Hướng dẫn fix nếu không hiện icon**:\n1. Vào Settings Roblox > Language > Chọn TIẾNG VIỆT (Vietnamese).\n2. Restart Roblox/exploit hoàn toàn.\n3. Inject script lại > Bấm button này > Chat thử 'hello ae'.\n\nGlitch này work tốt ở VN nhờ bypass filter (DevForum 2025-2026 confirm). Nếu vẫn mất icon → game filter nặng, patched server-side (không fix được FE).",
+         Duration = 12,
+         Image = "rbxthumb://type=Asset&id=99444262662335&w=150&h=150",  -- avatar mới
+      })
+   end,
+})
+
+-- Tab 2: Shader ✨
+local Tab2 = Window:CreateTab("Shader ✨", 7733965127)
+
+Tab2:CreateSection("Visual Effects")
+
+Tab2:CreateButton({
+   Name = "Load PShade Ultimate",
+   Callback = function()
+      Rayfield:Notify({
+         Title = "Đang load...",
+         Content = "Đang thực thi PShade Ultimate shader",
+         Duration = 3.5,
+         Image = "rbxthumb://type=Asset&id=99444262662335&w=150&h=150",
+      })
+      
+      loadstring(game:HttpGet('https://raw.githubusercontent.com/randomstring0/pshade-ultimate/refs/heads/main/src/cd.lua'))()
+   end,
+})
+
+Tab2:CreateSection("Yield (Admin Commands)")
+
+Tab2:CreateButton({
+   Name = "Load Infinite Yield",
+   Callback = function()
+      Rayfield:Notify({
+         Title = "Infinite Yield",
+         Content = "Đang load Infinite Yield (400+ lệnh admin)...",
+         Duration = 5,
+         Image = "rbxthumb://type=Asset&id=99444262662335&w=150&h=150",
+      })
+      
+      loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'))()
+      
+      Rayfield:Notify({
+         Title = "Loaded!",
+         Content = "Infinite Yield đã load. Dùng ; để mở menu (ví dụ: ;fly, ;speed 100, ;esp)",
+         Duration = 6,
+         Image = "rbxthumb://type=Asset&id=99444262662335&w=150&h=150",  -- thay vì 4483362458
+      })
+   end,
+})
+
+-- Tab 3: Titan fishing ✨ (Mới)
+local Tab3 = Window:CreateTab("Titan fishing ✨", 7734069170)
+
+Tab3:CreateSection("Auto Farm & Scripts for Titan Fishing")
+
+Tab3:CreateButton({
+   Name = "Load Khfresh Hub (Auto Fish, Skills, Farm, Teleport)",
+   Callback = function()
+      Rayfield:Notify({
+         Title = "Titan Fishing Hub",
+         Content = "Đang load Khfresh Hub - Auto Skills & Farm (NO KEY)...",
+         Duration = 4,
+         Image = "rbxthumb://type=Asset&id=99444262662335&w=150&h=150",
+      })
+      
+      loadstring(game:HttpGet("https://pastefy.app/F1ZRpgGL/raw"))()
+      
+      Rayfield:Notify({
+         Title = "Loaded!",
+         Content = "Khfresh Hub đã load thành công cho Titan Fishing! Bật Auto Fish/Skills/Farm và tận hưởng.",
+         Duration = 6,
+         Image = "rbxthumb://type=Asset&id=99444262662335&w=150&h=150",
+      })
+   end,
+})
+
+Tab3:CreateSection("Jumanexus Hub")
+
+Tab3:CreateButton({
+   Name = "Load Jumanexus Hub (Keyless Multi-Game)",
+   Callback = function()
+      Rayfield:Notify({
+         Title = "Jumanexus Hub",
+         Content = "Đang load Jumanexus Hub - Keyless (Auto Farm, Teleport, Sell, v.v.)...",
+         Duration = 4,
+         Image = "rbxthumb://type=Asset&id=99444262662335&w=150&h=150",
+      })
+      
+      loadstring(game:HttpGet("https://hub.jumanexus.net/main.lua"))()
+      
+      Rayfield:Notify({
+         Title = "Loaded!",
+         Content = "Jumanexus Hub đã load thành công! Hub hỗ trợ nhiều game (Abyss, Catch And Tame, Spear Fishing,...). Bật features và tận hưởng.",
+         Duration = 6,
+         Image = "rbxthumb://type=Asset&id=99444262662335&w=150&h=150",
+      })
+   end,
+})
+
+-- Notify cuối cùng (splash screen) với avatar mới
+Rayfield:Notify({
+   Title = "Khoa🔥 v1.0 Loaded",
+   Content = "Chúc vui | Fake item ✨ | Shader ✨ | Titan fishing ✨",
+   Duration = 7,
+   Image = "rbxthumb://type=Asset&id=99444262662335&w=150&h=150",  -- avatar bạn yêu cầu
+   Actions = {
+      Ignore = {
+         Name = "OK!",
+         Callback = function()
+            print("Đã xác nhận load hub")
+         end
+      }
+   }
+})
